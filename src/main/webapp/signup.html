@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up – SmartPark</title>
+    <link rel="stylesheet" href="css/style.css?v=4.1">
+</head>
+
+<body style="background: linear-gradient(rgba(10, 10, 14, 0.85), rgba(10, 10, 14, 0.92)), url('images/parking-3d.jpg') center/cover fixed no-repeat; background-color: #0d0d0d;">
+
+    <nav class="navbar">
+        <a class="brand" href="index.html">SmartPark</a>
+        <div class="nav-links">
+            <a href="login.html" class="btn-nav-outline">Login</a>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <h2>Sign Up</h2>
+        <p class="auth-subtitle">Join SmartPark today</p>
+
+        <div class="auth-card">
+            <div id="alertBox"></div>
+
+            <form action="SignupServlet" method="post" onsubmit="return validateSignup()">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password <small style="color:#555;font-weight:400;">(min. 6
+                            characters)</small></label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-yellow btn-full">&#x1F464; Create Account</button>
+            </form>
+
+            <div class="auth-footer" style="margin-top:20px;">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-link">&#x2190; Back to home</a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const error = params.get('error');
+        const box = document.getElementById('alertBox');
+
+        const messages = {
+            empty: 'All fields are required.',
+            shortpass: 'Password must be at least 6 characters.',
+            exists: 'An account with this email already exists.'
+        };
+
+        if (error && messages[error]) {
+            box.innerHTML = `<div class="alert alert-error">${messages[error]}</div>`;
+        }
+
+        function validateSignup() {
+            const name = document.getElementById('name').value.trim();
+            const password = document.getElementById('password').value;
+            if (!name) {
+                box.innerHTML = '<div class="alert alert-error">Name is required.</div>';
+                return false;
+            }
+            if (password.length < 6) {
+                box.innerHTML = '<div class="alert alert-error">Password must be at least 6 characters.</div>';
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+    <!-- Floating Help Button -->
+    <a href="help.html" class="help-fab" title="Help &amp; Contact">?</a>
+
+</body>
+
+</html>

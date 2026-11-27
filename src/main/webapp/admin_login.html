@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login – SmartPark</title>
+    <link rel="stylesheet" href="css/style.css?v=4.1">
+    <style>
+        /* ── Admin login extra styles ── */
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 214, 0, 0.1);
+            border: 1px solid rgba(255, 214, 0, 0.3);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--yellow);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .admin-shield { font-size: 1rem; }
+    </style>
+</head>
+<body style="background: linear-gradient(rgba(10, 10, 14, 0.85), rgba(10, 10, 14, 0.92)), url('images/parking-3d.jpg') center/cover fixed no-repeat; background-color: #0d0d0d;">
+
+<nav class="navbar">
+    <a class="brand" href="index.html">SmartPark</a>
+    <div class="nav-links">
+        <a href="login.html" class="btn-nav-outline">User Login</a>
+    </div>
+</nav>
+
+<div class="auth-page">
+    <!-- Admin badge -->
+    <div class="admin-badge">
+        <span class="admin-shield">🛡</span> Admin Portal
+    </div>
+
+    <h2>Admin Login</h2>
+    <p class="auth-subtitle">SmartPark Control Panel — Restricted Access</p>
+
+    <div class="auth-card">
+        <div id="alertBox"></div>
+
+        <form action="AdminLoginServlet" method="post" onsubmit="return validateAdminLogin()">
+            <div class="form-group">
+                <label for="adminUser">Admin Username</label>
+                <input type="text" id="adminUser" name="adminUser"
+                       placeholder="admin" required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="adminPass">Admin Password</label>
+                <input type="password" id="adminPass" name="adminPass"
+                       placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-yellow btn-full">🔐 Access Dashboard</button>
+        </form>
+
+        <div class="auth-footer" style="margin-top: 20px;">
+            Not an admin? <a href="login.html">User Login</a>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to home</a>
+</div>
+
+<script>
+    // Show error/success messages from URL params
+    const params = new URLSearchParams(window.location.search);
+    const error  = params.get('error');
+    const box    = document.getElementById('alertBox');
+
+    const errorMessages = {
+        invalid:   'Invalid username or password.',
+        empty:     'Both fields are required.',
+        exception: 'An unexpected error occurred.'
+    };
+
+    if (error && errorMessages[error]) {
+        box.innerHTML = `<div class="alert alert-error">${errorMessages[error]}</div>`;
+    }
+
+    function validateAdminLogin() {
+        const user = document.getElementById('adminUser').value.trim();
+        const pass = document.getElementById('adminPass').value;
+        if (!user || !pass) {
+            box.innerHTML = '<div class="alert alert-error">Both fields are required.</div>';
+            return false;
+        }
+        return true;
+    }
+</script>
+<!-- Floating Help Button -->
+<a href="help.html" class="help-fab" title="Help &amp; Contact">?</a>
+
+</body>
+</html>

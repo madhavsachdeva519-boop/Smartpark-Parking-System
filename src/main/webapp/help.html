@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Contact – SmartPark</title>
+    <link rel="stylesheet" href="css/style.css?v=3.5">
+    <style>
+        .help-page {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        .help-hero {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .help-hero h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--yellow);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .help-hero p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Section cards */
+        .help-section {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: border-color 0.2s;
+        }
+
+        .help-section:hover {
+            border-color: rgba(255, 214, 0, 0.3);
+        }
+
+        .help-section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .help-section-icon {
+            font-size: 1.8rem;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 214, 0, 0.08);
+            border: 1px solid rgba(255, 214, 0, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .help-section h2 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--yellow);
+        }
+
+        .help-section p,
+        .help-section li {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .help-section ul,
+        .help-section ol {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+
+        .help-section li {
+            margin-bottom: 6px;
+        }
+
+        .help-section strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* Pricing table */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.88rem;
+        }
+
+        .pricing-table th {
+            background: var(--bg3);
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pricing-table td:first-child {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .pricing-table .price-val {
+            color: var(--yellow);
+            font-weight: 800;
+        }
+
+        /* Contact cards */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .contact-card {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--yellow);
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .contact-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .contact-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--yellow);
+            word-break: break-all;
+        }
+
+        /* Step badges */
+        .step-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 8px;
+        }
+
+        .step-list li {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .step-num {
+            min-width: 26px;
+            height: 26px;
+            background: var(--yellow);
+            color: var(--bg);
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* FAQ accordion */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-q:hover {
+            color: var(--yellow);
+        }
+
+        .faq-arrow {
+            transition: transform 0.2s;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="brand" href="../../../../../index.html">SmartPark</a>
+        <div class="nav-links">
+            <a href="../../../../../login.html" class="btn-nav-outline">Login</a>
+            <a href="../../../../../signup.html" class="btn-nav-solid">Sign Up</a>
+        </div>
+    </nav>
+
+    <div class="help-page">
+
+        <!-- Hero -->
+        <div class="help-hero">
+            <h1>Help &amp; Support</h1>
+            <p>Everything you need to know about SmartPark — pricing, payments, policies, and how to reach us.</p>
+        </div>
+
+        <!-- ── HOW IT WORKS ────────────────────────────────────── -->
+        <div class="help-section">
+            <div class="help-section-header">
+                <div class="help-section-icon">🚗</div>
+                <h2>How SmartPark Works</h2>
+            </div>
+            <ul class="step-list">
+                <li>
+                    <div class="step-num">1</div>
+                    <div><strong>Create an account</strong> — Sign up with your name, email, and a secure password on
+                        the Sign Up page.</div>
+                </li>
+                <li>
+                    <div class="step-num">2</div>
+                    <div><strong>Login</strong> — Use your email and password to log in to your dashboard.</div>
+                </li>
+                <li>
+                    <div class="step-num">3</div>
+                    <div><strong>Choose a slot</strong> — Go to "Book a Slot", pick 2-Wheeler or 4-Wheeler tab, and
+                        click any green (available) slot.</div>
+                </li>
+                <li>
+                    <div class="step-num">4</div>
+                    <div><strong>Set your time window</strong> — Pick the booking date, start time, and end time. The
+                        slot will <strong>automatically become available again</strong> when your end time is reached —
+                        no need to manually release it.</div>
+                </li>
+                <li>
+                    <div class="step-num">5</div>
+                    <div><strong>Pay</strong> — Complete payment via card. You'll get a QR code confirmation to show at
+                        the gate.</div>
+                </li>
+                <li>
+                    <div class="step-num">6</div>
+                    <div><strong>Park &amp; go</strong> — Show your QR at the gate. When you're done, your slot
+                        auto-releases at the booked end time. You can also manually release early from your dashboard.
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ── PRICING ─────────────────────────────────────────── -->
+        <div class="help-section">
+            <div class="help-section-header">
+                <div class="help-section-icon">💰</div>
+                <h2>Pricing</h2>
+            </div>
+            <p>Parking charges are calculated by the hour. The first hour is a flat base rate; each additional hour adds
+                a step charge.</p>
+
+            <table class="pricing-table" style="margin-top:16px;">
+                <thead>
+                    <tr>
+                        <th>Vehicle Type</th>
+                        <th>Base Rate (1st hour)</th>
+                        <th>Each Extra Hour</th>
+                        <th>Example: 3 Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🛵 2-Wheeler</td>
+                        <td class="price-val">₹30</td>
+                        <td class="price-val">+ ₹5</td>
+                        <td>₹30 + ₹5 + ₹5 = <strong style="color:var(--yellow);">₹40</strong></td>
+                    </tr>
+                    <tr>
+                        <td>🚗 4-Wheeler</td>
+                        <td class="price-val">₹50</td>
+                        <td class="price-val">+ ₹10</td>
+                        <td>₹50 + ₹10 + ₹10 = <strong style="color:var(--yellow);">₹70</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div
+                style="margin-top:20px; padding:14px 16px; background:rgba(96,184,255,0.07);
+             border:1px solid rgba(96,184,255,0.2); border-radius:8px; font-size:0.84rem; color:#a8d8ff; line-height:1.7;">
+                <strong style="color:#60b8ff;">ℹ️ Advance Booking (future dates)</strong><br>
+                If you book for a future date (not today), an additional security deposit and a non-refundable booking
+                fee apply:<br>
+                <strong>2-Wheeler:</strong> ₹60 security deposit + ₹30 non-refundable booking fee.<br>
+                <strong>4-Wheeler:</strong> ₹100 security deposit + ₹20 non-refundable booking fee.<br>
+                Up to ₹30 (2W) or ₹80 (4W) of the deposit is adjusted against your final parking bill.
+            </div>
+        </div>
+
+        <!-- ── PAYMENTS ────────────────────────────────────────── -->
+        <div class="help-section">
+            <div class="help-section-header">
+                <div class="help-section-icon">💳</div>
+                <h2>Payment Information</h2>
+            </div>
+            <p>SmartPark accepts all major debit and credit cards through our secure checkout.</p>
+            <ul style="margin-top:12px;">
+                <li><strong>Accepted cards:</strong> Visa, Mastercard, RuPay, American Express</li>
+                <li><strong>How to pay:</strong> Enter your 16-digit card number, expiry (MM/YY), CVV, and cardholder
+                    name.</li>
+                <li><strong>Confirmation:</strong> On successful payment you will receive a QR code booking pass — save
+                    or print it to show at the gate.</li>
+                <li><strong>Refunds:</strong> Payments for same-day bookings are non-refundable once the slot is
+                    assigned. For advance bookings, the adjustable portion of the security deposit is credited against
+                    your actual parking duration.</li>
+                <li><strong>Security:</strong> SmartPark does not store your card details. All transactions are
+                    processed securely.</li>
+            </ul>
+        </div>
+
+        <!-- ── SLOT POLICIES ───────────────────────────────────── -->
+        <div class="help-section">
+            <div class="help-section-header">
+                <div class="help-section-icon">🅿️</div>
+                <h2>Slot Policies</h2>
+            </div>
+            <ul>
+                <li><strong>Auto-expiry:</strong> Every slot has a defined end time. Once the end time passes, the slot
+                    is automatically marked as Available — you don't need to do anything.</li>
+                <li><strong>Early release:</strong> You can release your slot early from the "Current Bookings" section
+                    of your dashboard.</li>
+                <li><strong>Blocked slots:</strong> Slots shown with a 🔒 icon have been temporarily blocked by the
+                    admin and cannot be booked.</li>
+                <li><strong>Slot types:</strong> Slots 1–10 are for 2-wheelers (motorcycles, scooters). Slots 11–20 are
+                    for 4-wheelers (cars, SUVs).</li>
+                <li><strong>One booking at a time:</strong> Each user may have one active booking per slot at a time.
+                </li>
+                <li><strong>Max duration:</strong> 24 hours per booking. For longer stays, a new booking can be made.
+                </li>
+            </ul>
+        </div>
+
+        <!-- ── FAQ ────────────────────────────────────────────── -->
+        <div class="help-section">
+            <div class="help-section-header">
+                <div class="help-section-icon">❓</div>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-item open">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    My slot still shows as occupied after my end time. What do I do?
+                    <span class="faq-arrow">▼</span>
+                </div>
+                <div class="faq-a">
+                    Slots are auto-released when the SmartPark page is loaded. Simply refresh the parking page and the
+                    slot will update. If the issue persists, use the "Release" button from your dashboard or contact
+                    support.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Can I change my booking time after paying?
+                    <span class="faq-arrow">▼</span>
+                </div>
+                <div class="faq-a">
+                    Bookings cannot be modified after payment. You can release the slot early and make a new booking if
+                    needed.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    I tried to log in with the admin account but got blocked. Why?
+                    <span class="faq-arrow">▼</span>
+                </div>
+                <div class="faq-a">
+                    The admin account is reserved for system administrators only. It cannot be used as a regular user
+                    account. Please use the <a href="../../../../../admin_login.html" style="color:var(--yellow);">Admin
+                        Portal</a> to access it, or create a regular user account on the Sign Up page.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    What if I forget my password?
+                    <span class="faq-arrow">▼</span>
+                </div>
+                <div class="faq-a">
+                    Password reset is not currently automated. Please contact us via email at
+                    <strong>support@smartpark.in</strong> and we will help you recover your account.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Is there a mobile app?
+                    <span class="faq-arrow">▼</span>
+                </div>
+                <div class="faq-a">
+                    SmartPark is currently a web-based system optimised for both desktop and mobile browsers. A
+                    dedicated app is planned for a future release.
+                </div>
+            </div>
+        </div>
+
+        <!-- ── CONTACT ─────────────────────────────────────────── -->
+        <div class="help-section">
+            <div class="help-section-header">
+                <div class="help-section-icon">📞</div>
+                <h2>Contact Us</h2>
+            </div>
+            <p>Our support team is available Monday–Saturday, 9 AM – 6 PM IST.</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <span class="contact-icon">📱</span>
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-value">+91-70156-67573</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">Mon – Sat, 9 AM – 6 PM</div>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-icon">✉️</span>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">support@smartpark.in</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">Reply within 24 hours</div>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-icon">🏢</span>
+                    <div class="contact-label">Address</div>
+                    <div class="contact-value" style="font-size:0.8rem;">SmartPark HQ, Sector 5, Noida, UP – 201301
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end .help-page -->
+
+    <!-- Floating Help Button (self-pointing, for consistency) -->
+    <a href="help.html" class="help-fab" title="You are here — Help">?</a>
+
+    <script>
+        function toggleFaq(el) {
+            const item = el.closest('.faq-item');
+            item.classList.toggle('open');
+        }
+    </script>
+
+</body>
+
+</html>

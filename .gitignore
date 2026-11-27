@@ -1,0 +1,35 @@
+# Compiled class files & build directories
+target/
+*.class
+*.war
+*.jar
+
+# Maven temporary files
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.next
+release.properties
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / local secrets (if using .env or local properties)
+*.env
+local.properties
+db.properties

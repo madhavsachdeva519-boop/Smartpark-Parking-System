@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – SmartPark</title>
+    <link rel="stylesheet" href="css/style.css?v=4.1">
+</head>
+
+<body style="background: linear-gradient(rgba(10, 10, 14, 0.85), rgba(10, 10, 14, 0.92)), url('images/parking-3d.jpg') center/cover fixed no-repeat; background-color: #0d0d0d;">
+
+    <nav class="navbar">
+        <a class="brand" href="index.html">SmartPark</a>
+        <div class="nav-links">
+            <a href="signup.html" class="btn-nav-solid">Sign Up</a>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <h2>Login</h2>
+        <p class="auth-subtitle">Welcome back to SmartPark</p>
+
+        <div class="auth-card">
+            <div id="alertBox"></div>
+
+            <form action="LoginServlet" method="post" onsubmit="return validateLogin()">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-yellow btn-full">&#x2192; Login</button>
+            </form>
+
+            <div class="auth-footer" style="margin-top:20px;">
+                Don't have an account? <a href="signup.html">Sign up</a>
+            </div>
+
+            <!-- Divider -->
+            <div style="display:flex;align-items:center;gap:12px;margin:20px 0 4px;">
+                <div style="flex:1;height:1px;background:var(--border);"></div>
+                <span
+                    style="font-size:0.75rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;">or</span>
+                <div style="flex:1;height:1px;background:var(--border);"></div>
+            </div>
+
+            <!-- Admin Login Link -->
+            <a href="admin_login.html" class="admin-link-btn">
+                🛡 Admin Portal Login
+            </a>
+        </div>
+
+        <a href="index.html" class="back-link">&#x2190; Back to home</a>
+    </div>
+
+    <style>
+        .admin-link-btn {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            padding: 11px 20px;
+            border: 1.5px solid rgba(255, 214, 0, 0.25);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: rgba(255, 214, 0, 0.7);
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+            background: rgba(255, 214, 0, 0.04);
+        }
+
+        .admin-link-btn:hover {
+            border-color: var(--yellow);
+            color: var(--yellow);
+            background: rgba(255, 214, 0, 0.08);
+        }
+    </style>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const error = params.get('error');
+        const success = params.get('success');
+        const box = document.getElementById('alertBox');
+
+        const errorMessages = {
+            empty: 'Email and password are required.',
+            invalid: 'Invalid email or password. Please try again.',
+            dbfail: 'Database error. Please try again later.',
+            exception: 'An unexpected error occurred.',
+            sessionexpired: 'Your session expired. Please login again.',
+            adminaccount: '⛔ That account belongs to the Admin. Please use the Admin Portal to login.'
+        };
+
+        const successMessages = {
+            registered: 'Account created! Please login.',
+            loggedout: 'You have been logged out.'
+        };
+
+        if (error && errorMessages[error]) {
+            box.innerHTML = `<div class="alert alert-error">${errorMessages[error]}</div>`;
+        } else if (success && successMessages[success]) {
+            box.innerHTML = `<div class="alert alert-success">${successMessages[success]}</div>`;
+        }
+
+        function validateLogin() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            if (!email || !password) {
+                box.innerHTML = '<div class="alert alert-error">Both fields are required.</div>';
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+    <!-- Floating Help Button -->
+    <a href="help.html" class="help-fab" title="Help & Contact">?</a>
+
+</body>
+
+</html>
